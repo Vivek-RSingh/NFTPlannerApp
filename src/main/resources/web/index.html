@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Planner Chat</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">Project Planner Chat</header>
+    <main class="chat">
+      <div id="ai-prompts" class="prompts"></div>
+      <div id="messages" class="messages"></div>
+    </main>
+    <footer class="composer">
+      <textarea id="input" rows="3" placeholder="Type a message... Use **bold** and *italics*."></textarea>
+      <button id="send">Send</button>
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

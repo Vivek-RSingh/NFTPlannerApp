@@ -1,0 +1,16 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant B as Browser (UI)
+  participant S as WebServer
+  participant C as ChatBackendService
+  participant L as LLM API (AIcafe)
+
+  U->>B: Type message
+  B->>S: POST /api/message { text }
+  S->>C: handleMessage(text)
+  C->>L: chat/completions (OkHttp)
+  L-->>C: 200 { choices[...] }
+  C-->>S: { reply, suggestions[] }
+  S-->>B: 200 JSON
+  B-->>U: Render reply + suggestion tiles

@@ -1,0 +1,33 @@
+# Maven build outputs
+/target/
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+
+# IDE files
+/.project
+/.classpath
+/.settings/
+/.idea/
+*.iml
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Java annotation processors
+/target/generated-sources/
+
+# VS Code settings (keep tasks.json if desired)
+# .vscode/
+
+# Env files (if used)
+*.env
+
+# Node/npm artifacts under resources if any
+node_modules/
+
+# Misc
+/*.bak

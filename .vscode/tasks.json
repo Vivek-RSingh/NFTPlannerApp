@@ -1,0 +1,58 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Maven Build",
+			"type": "shell",
+			"command": "C:/softwares/apache-maven-3.9.9-bin/apache-maven-3.9.9/bin/mvn clean compile",
+			"group": "build",
+			"problemMatcher": []
+		},
+		{
+			"label": "Run ProjectPlannerApp",
+			"type": "shell",
+			"command": "C:/softwares/apache-maven-3.9.9-bin/apache-maven-3.9.9/bin/mvn exec:java -Dexec.mainClass=ProjectPlannerApp",
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "Run ProjectPlannerApp with Maven (env path)",
+			"type": "shell",
+			"command": "mvn exec:java -Dexec.mainClass=ProjectPlannerApp",
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run WebPlannerApp (Debug)",
+			"type": "shell",
+			"command": "mvn",
+			"args": [
+				"exec:java",
+				"-Dplanner.debug=true"
+			],
+			"isBackground": true,
+			"group": "none"
+		},
+		{
+			"label": "Run WebPlannerApp (Debug, Full Path)",
+			"type": "shell",
+			"command": "C:/softwares/apache-maven-3.9.9-bin/apache-maven-3.9.9/bin/mvn",
+			"args": [
+				"exec:java",
+				"-Dplanner.debug=true"
+			],
+			"isBackground": true,
+			"group": "none"
+		},
+		{
+			"label": "Run WebPlannerApp",
+			"type": "shell",
+			"command": "C:/softwares/apache-maven-3.9.9-bin/apache-maven-3.9.9/bin/mvn",
+			"args": [
+				"exec:java"
+			],
+			"isBackground": false,
+			"group": "none"
+		}
+	]
+}

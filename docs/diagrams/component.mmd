@@ -1,0 +1,49 @@
+flowchart LR
+  %% Client
+  subgraph Client
+    U[User]
+    B[Browser UI\nindex.html · styles.css · app.js]
+  end
+
+  %% Backend
+  subgraph Backend["Java Backend"]
+    WPA[WebPlannerApp]
+    WS[WebServer\nserves static and /api/message]
+    CBS[ChatBackendService\nLLM calls and suggestions]
+    DBG[Debug logs]
+  end
+
+  %% External
+  subgraph External
+    LLM[AIcafe LLM API\nOpenAI-compatible chat/completions]
+    INT[(Planned: Jira · Confluence · LoadRunner · AppDynamics)]
+  end
+
+  %% Config
+  subgraph Config
+    PRT[PLANNER_PORT]
+    DBGF[PLANNER_DEBUG]
+    KEYS[AICAFE_API_KEY · AICAFE_BASE_URL · AICAFE_DEPLOYMENT · AICAFE_API_VERSION]
+  end
+
+  %% Flows
+  U -->|HTTPS| B
+  B -->|GET static| WS
+  WPA -.->|starts| WS
+  B -->|POST /api/message text| WS
+  WS -->|delegate| CBS
+  CBS -->|OkHttp POST| LLM
+  LLM -->|JSON reply| CBS
+  CBS -->|reply and suggestions| WS
+  WS -->|200 JSON| B
+  B -->|render| U
+
+  %% Config wiring
+  PRT --> WPA
+  DBGF --> DBG
+  KEYS --> CBS
+
+  %% Logging + Integrations
+  DBG -.->|logs| WS
+  DBG -.->|logs| CBS
+  CBS -.->|future| INT
